@@ -20,7 +20,7 @@ public class FileValidatorTest {
     private void testColumn(String[] testcaseArray,
                             String errorMessage,
                             int idx){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
+        Path testCase = Path.of("src", "test", "resources", "test.csv");
         List<Path> testCaseList = List.of(testCase);
         FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
 
@@ -154,7 +154,7 @@ public class FileValidatorTest {
 
     @Test
     void validateEmptyCsv(){
-        Path testCase = Path.of("src\\test\\resources\\empty.csv");
+        Path testCase = Path.of("src", "test", "resources", "empty.csv");
         List<Row> expectedRows = new ArrayList<>();
         Entry expected = new Entry(expectedRows,false,testCase);
         expected.assignHeaderFailure("File is blank.");
@@ -197,7 +197,7 @@ public class FileValidatorTest {
 
     @Test
     void validateHeaderOnlyCsv(){
-        Path testCase = Path.of("src\\test\\resources\\headerOnly.csv");
+        Path testCase = Path.of("src", "test", "resources", "headerOnly.csv");
         List<Path> testCaseList = List.of(testCase);
         FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
 
@@ -305,7 +305,7 @@ public class FileValidatorTest {
 
     @Test
     void validateInvalidRecordReservingId(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
+        Path testCase = Path.of("src", "test", "resources", "test.csv");
         List<Path> testCaseList = List.of(testCase);
         FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
 
