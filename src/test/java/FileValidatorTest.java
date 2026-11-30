@@ -17,6 +17,37 @@ public class FileValidatorTest {
         helper = new TestingHelper();
     }
 
+    private void testColumn(String[] testcaseArray,
+                            String errorMessage,
+                            int idx){
+        Path testCase = Path.of("src\\test\\resources\\test.csv");
+        List<Path> testCaseList = List.of(testCase);
+        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
+
+        record rowComparison(
+                String content,
+                boolean validity,
+                String reason
+        ){}
+        String expectedContent = Arrays.toString(testcaseArray);
+        rowComparison expectedRowCompare = new rowComparison(
+                expectedContent,
+                false,
+                errorMessage
+        );
+
+        Entry entry = entries.validEntries().getFirst();
+        Row row = entry.getRows().get(idx);
+        rowComparison foundRowCompare = new rowComparison(
+                Arrays.toString(row.getRow()),
+                row.getValidity(),
+                row.getFailureReasons().getFirst()
+        );
+        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
+        assertEquals(expectedRowCompare, foundRowCompare);
+    }
+
+
     @Test
     void validateCsvProcessing(){
         Path testPath = Path.of("src/test/resources/test.csv");
@@ -221,185 +252,55 @@ public class FileValidatorTest {
 
     @Test
     void validateMissingColumns(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
-        List<Path> testCaseList = List.of(testCase);
-        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
-
-        record rowComparison(
-                String content,
-                boolean validity,
-                String reason
-        ){}
-        String[] expectedArray = {"1032","test","user","test@gmail.com"};
-        String expectedContent = Arrays.toString(expectedArray);
-        rowComparison expectedRowCompare = new rowComparison(
-                expectedContent,
-                false,
-                "Invalid column size, has " + expectedArray.length + " columns."
-        );
-
-        Entry entry = entries.validEntries().getFirst();
-        Row row = entry.getRows().get(2);
-        rowComparison foundRowCompare = new rowComparison(
-                Arrays.toString(row.getRow()),
-                row.getValidity(),
-                row.getFailureReasons().getFirst()
-        );
-        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
-        assertEquals(expectedRowCompare, foundRowCompare);
-
+        String[] content = {"1032","test","user","test@gmail.com"};
+        testColumn(
+                content,
+                ("Invalid column size, has " + content.length + " columns."),
+                2);
 
     }
 
     @Test
     void validateExtraColumns(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
-        List<Path> testCaseList = List.of(testCase);
-        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
-
-        record rowComparison(
-                String content,
-                boolean validity,
-                String reason
-        ){}
-        String[] expectedArray = {"1033","test","user","test@gmail.com", "405", "test"};
-        String expectedContent = Arrays.toString(expectedArray);
-        rowComparison expectedRowCompare = new rowComparison(
-                expectedContent,
-                false,
-                "Invalid column size, has " + expectedArray.length + " columns."
-        );
-
-        Entry entry = entries.validEntries().getFirst();
-        Row row = entry.getRows().get(3);
-        rowComparison foundRowCompare = new rowComparison(
-                Arrays.toString(row.getRow()),
-                row.getValidity(),
-                row.getFailureReasons().getFirst()
-        );
-        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
-        assertEquals(expectedRowCompare, foundRowCompare);
-
+        String[] content = {"1033","test","user","test@gmail.com", "405", "test"};
+        testColumn(
+                content,
+                ("Invalid column size, has " + content.length + " columns."),
+                3);
     }
 
     @Test
     void validateTrailingEmptyFields(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
-        List<Path> testCaseList = List.of(testCase);
-        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
-
-        record rowComparison(
-                String content,
-                boolean validity,
-                String reason
-        ){}
-        String[] expectedArray = {"1034","test","user","test@gmail.com", "405", ""};
-        String expectedContent = Arrays.toString(expectedArray);
-        rowComparison expectedRowCompare = new rowComparison(
-                expectedContent,
-                false,
-                "Invalid column size, has " + expectedArray.length + " columns."
-        );
-
-        Entry entry = entries.validEntries().getFirst();
-        Row row = entry.getRows().get(4);
-        rowComparison foundRowCompare = new rowComparison(
-                Arrays.toString(row.getRow()),
-                row.getValidity(),
-                row.getFailureReasons().getFirst()
-        );
-        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
-        assertEquals(expectedRowCompare, foundRowCompare);
+        String[] content = {"1034","test","user","test@gmail.com", "405", ""};
+        testColumn(
+                content,
+                ("Invalid column size, has " + content.length + " columns."),
+                4);
     }
 
     @Test
     void validateInvalidCustomerId(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
-        List<Path> testCaseList = List.of(testCase);
-        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
-
-        record rowComparison(
-                String content,
-                boolean validity,
-                String reason
-        ){}
-        String[] expectedArray = {"test","test","user","test@gmail.com", "405"};
-        String expectedContent = Arrays.toString(expectedArray);
-        rowComparison expectedRowCompare = new rowComparison(
-                expectedContent,
-                false,
-                "Unique ID column is not a sequence of whole numbers."
-        );
-
-        Entry entry = entries.validEntries().getFirst();
-        Row row = entry.getRows().get(5);
-        rowComparison foundRowCompare = new rowComparison(
-                Arrays.toString(row.getRow()),
-                row.getValidity(),
-                row.getFailureReasons().getFirst()
-        );
-        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
-        assertEquals(expectedRowCompare, foundRowCompare);
+        testColumn(
+                new String[] {"test","test","user","test@gmail.com", "405"},
+                "Unique ID column is not a sequence of whole numbers.",
+                5);
     }
 
     @Test
     void validateInvalidAccountBalance(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
-        List<Path> testCaseList = List.of(testCase);
-        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
-
-        record rowComparison(
-                String content,
-                boolean validity,
-                String reason
-        ){}
-        String[] expectedArray = {"1035","test","user","test@gmail.com", "test"};
-        String expectedContent = Arrays.toString(expectedArray);
-        rowComparison expectedRowCompare = new rowComparison(
-                expectedContent,
-                false,
-                "Account balance is not a valid number."
-        );
-
-        Entry entry = entries.validEntries().getFirst();
-        Row row = entry.getRows().get(6);
-        rowComparison foundRowCompare = new rowComparison(
-                Arrays.toString(row.getRow()),
-                row.getValidity(),
-                row.getFailureReasons().getFirst()
-        );
-        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
-        assertEquals(expectedRowCompare, foundRowCompare);
+        testColumn(
+                new String[] {"1035","test","user","test@gmail.com", "test"},
+                "Account balance is not a valid number.",
+                6);
     }
 
     @Test
     void validateDuplicateIds(){
-        Path testCase = Path.of("src\\test\\resources\\test.csv");
-        List<Path> testCaseList = List.of(testCase);
-        FileValidator.completedEntries entries = validator.readCsvFiles(testCaseList);
+        testColumn(
+                new String[] {"1030","test","user","test@gmail.com", "405"},
+                "Duplicate unique id found in prior entry.",
+                7);
 
-        record rowComparison(
-                String content,
-                boolean validity,
-                String reason
-        ){}
-        String[] expectedArray = {"1030","test","user","test@gmail.com", "405"};
-        String expectedContent = Arrays.toString(expectedArray);
-        rowComparison expectedRowCompare = new rowComparison(
-                expectedContent,
-                false,
-                "Duplicate unique id found in prior entry."
-        );
-
-        Entry entry = entries.validEntries().getFirst();
-        Row row = entry.getRows().get(7);
-        rowComparison foundRowCompare = new rowComparison(
-                Arrays.toString(row.getRow()),
-                row.getValidity(),
-                row.getFailureReasons().getFirst()
-        );
-        helper.DisplayTestResults(expectedRowCompare, foundRowCompare);
-        assertEquals(expectedRowCompare, foundRowCompare);
     }
 
     @Test
