@@ -23,6 +23,7 @@ public class Main {
                 );
         writer.writeInvalidFilesCSV(entries.invalidEntries(), Path.of("output/invalid"));
         writer.writeSummaryReport(entries,results, Path.of("output/summary"));
+        System.out.println("Reports have been generated! Check your output folder in the project directory for reports.");
 
     }
 }
