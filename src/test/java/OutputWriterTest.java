@@ -147,9 +147,9 @@ public class OutputWriterTest {
         List<String> lines = getLines(paths.getFirst());
         List<String> comparison = List.of(
                 "Filename,Failure Reasons",
-                "src\\test\\resources\\empty.csv,File is blank.",
-                "src\\test\\resources\\headerOnly.csv,No content present in file besides header.",
-                "src\\test\\resources\\test2.csv,File has invalid header structure");
+                (Path.of("src", "test", "resources", "empty.csv").toString() + ",File is blank."),
+                (Path.of("src", "test", "resources", "headerOnly.csv").toString() + ",No content present in file besides header."),
+                (Path.of("src", "test", "resources", "test2.csv").toString() + ",File has invalid header structure"));
         helper.DisplayTestResults(comparison, lines);
         assertEquals(comparison, lines);
     }

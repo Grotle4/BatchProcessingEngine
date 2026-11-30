@@ -34,10 +34,6 @@ public class FileSearcher {
                                 path -> path.getFileName().toString(),
                                 String.CASE_INSENSITIVE_ORDER
                         )).toList();
-
-
-
-                //csvFiles.forEach(System.out::println);
                 return csvFiles;
             }
         }

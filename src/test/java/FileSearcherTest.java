@@ -21,12 +21,12 @@ public class FileSearcherTest {
     void testFindingPath(){
         List<Path> result = searcher.findCsvFiles();
         List<Path> expected = new ArrayList<>();
-        expected.add(Path.of("src\\test\\resources\\allInvalid.csv"));
-        expected.add(Path.of("src\\test\\resources\\allValid.csv"));
-        expected.add(Path.of("src\\test\\resources\\empty.csv"));
-        expected.add(Path.of("src\\test\\resources\\headerOnly.csv"));
-        expected.add(Path.of("src\\test\\resources\\test.csv"));
-        expected.add(Path.of("src\\test\\resources\\test2.csv"));
+        expected.add(Path.of("src", "test", "resources", "allInvalid.csv"));
+        expected.add(Path.of("src", "test", "resources", "allValid.csv"));
+        expected.add(Path.of("src", "test", "resources", "empty.csv"));
+        expected.add(Path.of("src", "test", "resources", "headerOnly.csv"));
+        expected.add(Path.of("src", "test", "resources", "test.csv"));
+        expected.add(Path.of("src", "test", "resources", "test2.csv"));
 
         helper.DisplayTestResults(expected, result);
         assertEquals(expected, result);
@@ -34,7 +34,7 @@ public class FileSearcherTest {
 
     @Test
     void checkNullPath(){
-        FileSearcher fakeSearcher = new FileSearcher("src/test");
+        FileSearcher fakeSearcher = new FileSearcher(Path.of("src","test").toString());
 
         List<Path> result = fakeSearcher.findCsvFiles();
         List<Path> expected = new ArrayList<>();
@@ -44,7 +44,7 @@ public class FileSearcherTest {
 
     @Test
     void checkIncorrectPath(){
-        FileSearcher fakeSearcher = new FileSearcher("src/tester");
+        FileSearcher fakeSearcher = new FileSearcher(Path.of("src","tester").toString());
 
         List<Path> result = fakeSearcher.findCsvFiles();
         List<Path> expected = new ArrayList<>();
@@ -54,7 +54,7 @@ public class FileSearcherTest {
 
     @Test
     void checkDirectoryWithNoCsvs(){
-        FileSearcher fakeSearcher = new FileSearcher("src/test/resources/fakeDirectory");
+        FileSearcher fakeSearcher = new FileSearcher(Path.of("src","test", "resources", "fakeDirectory").toString());
 
         List<Path> result = fakeSearcher.findCsvFiles();
         List<Path> expected = new ArrayList<>();
@@ -65,12 +65,12 @@ public class FileSearcherTest {
     @Test
     void checkForAlphabeticalSorting(){
         List<Path> expected = new ArrayList<>();
-        expected.add(Path.of("src\\test\\resources\\allInvalid.csv"));
-        expected.add(Path.of("src\\test\\resources\\allValid.csv"));
-        expected.add(Path.of("src\\test\\resources\\empty.csv"));
-        expected.add(Path.of("src\\test\\resources\\headerOnly.csv"));
-        expected.add(Path.of("src\\test\\resources\\test.csv"));
-        expected.add(Path.of("src\\test\\resources\\test2.csv"));
+        expected.add(Path.of("src", "test", "resources", "allInvalid.csv"));
+        expected.add(Path.of("src", "test", "resources", "allValid.csv"));
+        expected.add(Path.of("src", "test", "resources", "empty.csv"));
+        expected.add(Path.of("src", "test", "resources", "headerOnly.csv"));
+        expected.add(Path.of("src", "test", "resources", "test.csv"));
+        expected.add(Path.of("src", "test", "resources", "test2.csv"));
         List<Path> result = searcher.findCsvFiles();
         helper.DisplayTestResults(expected, result);
         assertEquals(expected,result);

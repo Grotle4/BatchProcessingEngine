@@ -148,7 +148,7 @@ public class FileValidator {
     }
 
     private void validateNames(int idx, Row row) {
-        Pattern allLetters = Pattern.compile("^[\\p{L}&&\\p{IsLatin}]+$");
+        Pattern allLetters = Pattern.compile("^[\\p{L}&&\\p{IsLatin}]+(?:[-'.][\\p{L}&&\\p{IsLatin}]+)*\\.?$");
 
         String normalized = Normalizer.normalize(row.getRow()[idx], Normalizer.Form.NFC);
         boolean isInvalidChars = !allLetters.matcher(normalized).matches();

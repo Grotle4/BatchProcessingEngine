@@ -34,8 +34,8 @@ public class OutputWriter {
                               Path passed,
                               Path failed){
 
-        Path passedCsv = Path.of(passed + "\\PassedRecords_" + filenameTimestamp + ".csv");
-        Path failedCsv = Path.of(failed + "\\FailedRecords_" + filenameTimestamp + ".csv");
+        Path passedCsv = Path.of(String.valueOf(passed), "PassedRecords_" + filenameTimestamp + ".csv");
+        Path failedCsv = Path.of(String.valueOf(failed),"FailedRecords_" + filenameTimestamp + ".csv");
 
 
         try (BufferedWriter writer = Files.newBufferedWriter(passedCsv, StandardCharsets.UTF_8)){
@@ -77,7 +77,7 @@ public class OutputWriter {
 
     public void writeInvalidFilesCSV(List<Entry> entries, Path invalid){
         if (!entries.isEmpty()){
-            Path invalidFilesCsv = Path.of(invalid + "\\InvalidFiles_" + filenameTimestamp + ".csv");
+            Path invalidFilesCsv = Path.of(String.valueOf(invalid), "InvalidFiles_" + filenameTimestamp + ".csv");
             try (BufferedWriter writer = Files.newBufferedWriter(invalidFilesCsv, StandardCharsets.UTF_8)) {
                 String[] header = {"Filename", "Failure Reasons"};
                 writer.write(String.join(",", header));
@@ -107,7 +107,7 @@ public class OutputWriter {
     }
 
     public void writeSummaryReport(FileValidator.completedEntries entries, ProcessingResult.compiledResults results, Path summary){
-        Path summaryPath = Path.of(summary + "\\SummaryReport_" + filenameTimestamp + ".txt");
+        Path summaryPath = Path.of(String.valueOf(summary), "SummaryReport_" + filenameTimestamp + ".txt");
         int successfulFiles = entries.validEntries().size();
         int failedFiles = entries.invalidEntries().size();
         int totalFiles =  successfulFiles + failedFiles;
@@ -142,6 +142,10 @@ public class OutputWriter {
     private String getReportStatus(int passedFiles, int failedFiles, ProcessingResult.compiledResults results){
         int passedRows = results.passedRows().size();
         int failedRows = results.failedRows().size();
+
+        if (passedFiles == 0 && failedFiles == 0){
+            return Status.NO_FILES_FOUND.statusMessage;
+        }
 
         if (passedFiles == 0 && failedFiles > 0){
             return Status.ERROR.statusMessage;
